@@ -1,0 +1,855 @@
+/* ==========================================================================
+   TRAZO.DT — TEMA FUTURISTA DE INGENIERÍA (OSCURO + LUMINOSO)
+   Paleta: Negro Profundo (#04070D), Gris Oscuro (#0B1120 / #111827),
+   Azul Marino (#0A192F), Azul Eléctrico (#2563EB / #3B82F6), Cian (#22D3EE)
+   ========================================================================== */
+
+:root {
+  --bg-paper: #04070D;
+  --bg-surface: #0B1120;
+  --bg-tinted: #080E1A;
+  --bg-card: #0F172A;
+  --bg-blueprint-dark: #03060C;
+
+  --ink-navy: #F8FAFC;
+  --ink-slate: #E2E8F0;
+  --ink-muted: #94A3B8;
+  --ink-subtle: #64748B;
+
+  --cobalt: #3B82F6;
+  --cobalt-bright: #2563EB;
+  --cobalt-soft: rgba(59, 130, 246, 0.14);
+  --cyan: #06B6D4;
+  --cyan-luminous: #22D3EE;
+  --cyan-ice: #67E8F9;
+  --cyan-soft: rgba(34, 211, 238, 0.12);
+  --coral: #F43F5E;
+  --coral-soft: rgba(244, 63, 94, 0.14);
+  --amber: #F59E0B;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+
+  --grad-accent: linear-gradient(135deg, #3B82F6 0%, #22D3EE 100%);
+  --grad-blueprint: linear-gradient(145deg, #030712 0%, #0A192F 55%, #0F274A 100%);
+
+  --grid-minor: rgba(34, 211, 238, 0.045);
+  --grid-major: rgba(59, 130, 246, 0.13);
+  --border-line: rgba(56, 189, 248, 0.18);
+  --border-strong: rgba(34, 211, 238, 0.42);
+
+  --shadow-card: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 1px rgba(34, 211, 238, 0.25);
+  --shadow-hover: 0 20px 48px rgba(0, 0, 0, 0.7), 0 0 28px rgba(34, 211, 238, 0.22);
+  --glow-cyan: 0 0 20px rgba(34, 211, 238, 0.35);
+  --glow-blue: 0 0 24px rgba(59, 130, 246, 0.38);
+}
+
+/* Fondo futurista con malla reactiva */
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink-slate);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.12) 0%, transparent 40%),
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  overflow-x: hidden;
+}
+
+/* Canvas HUD interactivo de fondo */
+.cad-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+}
+
+header.navbar,
+main,
+footer.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Halo global que sigue al cursor */
+.cursor-aura {
+  position: fixed;
+  width: 440px;
+  height: 440px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(-50%, -50%, 0);
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.11) 0%, rgba(37, 99, 235, 0.05) 40%, transparent 70%);
+  transition: opacity 250ms ease;
+  will-change: transform;
+}
+
+@media (hover: none) {
+  .cursor-aura { display: none; }
+}
+
+/* Barra de navegación futurista */
+.navbar {
+  background: rgba(4, 7, 13, 0.84);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.55);
+}
+
+.brand__name { color: #F8FAFC; }
+.brand__dot { color: var(--cyan-luminous); text-shadow: 0 0 10px rgba(34, 211, 238, 0.8); }
+.brand__meta { color: var(--cyan-ice); }
+
+.nav-link {
+  color: #CBD5E1;
+  border: 1px solid transparent;
+}
+
+.nav-link:hover {
+  color: #FFFFFF;
+  background: rgba(34, 211, 238, 0.08);
+  border-color: rgba(34, 211, 238, 0.24);
+}
+
+.nav-link.is-active {
+  color: var(--cyan-luminous);
+  background: rgba(37, 99, 235, 0.18);
+  border-color: rgba(34, 211, 238, 0.48);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.18);
+}
+
+.nav-link--medieval.is-active,
+.nav-link--medieval:hover {
+  color: #FCD34D;
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.coord-panel {
+  background: rgba(11, 17, 32, 0.9);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  color: var(--cyan-ice);
+  box-shadow: inset 0 0 12px rgba(34, 211, 238, 0.08);
+}
+
+.coord-panel__dot {
+  background: var(--cyan-luminous);
+  box-shadow: 0 0 8px var(--cyan-luminous);
+}
+
+.hamburger {
+  border-color: rgba(34, 211, 238, 0.35);
+  background: rgba(11, 17, 32, 0.9);
+}
+.hamburger__line { background: var(--cyan-ice); }
+
+.mobile-menu {
+  background: rgba(4, 7, 13, 0.96);
+  border-top: 1px solid rgba(34, 211, 238, 0.25);
+  backdrop-filter: blur(18px);
+}
+.mobile-link { color: #E2E8F0; border-bottom-color: rgba(56, 189, 248, 0.14); }
+.mobile-link.is-active { color: var(--cyan-luminous); }
+
+/* Marco ISO Futurista & Tarjetas con Spotlight de Cursor */
+.iso-sheet-frame {
+  background: linear-gradient(155deg, rgba(11, 17, 32, 0.92) 0%, rgba(10, 25, 47, 0.88) 100%);
+  border: 1px solid rgba(34, 211, 238, 0.32);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 36px rgba(37, 99, 235, 0.16);
+  backdrop-filter: blur(12px);
+}
+
+.iso-sheet-frame__bar {
+  color: var(--cyan-ice);
+  border-bottom-color: rgba(34, 211, 238, 0.2);
+}
+
+.tech-badge {
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  color: var(--cyan-ice);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.18);
+}
+
+.tech-badge__dot {
+  background: var(--cyan-luminous);
+  box-shadow: 0 0 10px var(--cyan-luminous);
+}
+
+.hero__title,
+.page-banner__title,
+.section-header__title {
+  color: #F8FAFC;
+  text-shadow: 0 2px 20px rgba(37, 99, 235, 0.25);
+}
+
+.hero__subtitle,
+.page-banner__desc,
+.section-header__desc {
+  color: #CBD5E1;
+}
+
+.section-header__tag {
+  color: var(--cyan-luminous);
+  letter-spacing: 0.1em;
+}
+
+/* Botones luminosos */
+.btn--primary {
+  background: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(103, 232, 249, 0.55);
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.28);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(34, 211, 238, 0.52), 0 8px 24px rgba(37, 99, 235, 0.4);
+}
+
+.btn--secondary {
+  background: rgba(15, 23, 42, 0.85);
+  color: #E2E8F0;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.btn--secondary:hover {
+  background: rgba(37, 99, 235, 0.2);
+  border-color: var(--cyan-luminous);
+  color: #FFFFFF;
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.24);
+}
+
+.mini-toggle {
+  background: rgba(15, 23, 42, 0.9);
+  color: #CBD5E1;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.mini-toggle:hover,
+.mini-toggle.is-active {
+  background: rgba(34, 211, 238, 0.16);
+  color: var(--cyan-ice);
+  border-color: var(--cyan-luminous);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.28);
+}
+
+/* Tablero CAD interactivo en modo oscuro */
+.drafting-board {
+  background: #060C18;
+  border: 1px solid rgba(34, 211, 238, 0.38);
+  box-shadow: 0 0 34px rgba(6, 182, 212, 0.16);
+}
+
+.drafting-board__header {
+  background: rgba(10, 25, 47, 0.95);
+  color: var(--cyan-ice);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.25);
+}
+
+.drafting-board__canvas {
+  background: #050A14;
+}
+
+.drafting-board__canvas .hero-svg rect[fill="#FFFFFF"],
+.drafting-board__canvas .hero-svg polygon[fill="#FFFFFF"] {
+  fill: #0B1120;
+  stroke: rgba(34, 211, 238, 0.45);
+}
+
+.drafting-board__canvas .hero-svg text {
+  fill: #E2E8F0;
+}
+
+.drafting-board__canvas .hero-svg .draw-line {
+  stroke: #38BDF8;
+  filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.45));
+}
+
+.drafting-board__specs {
+  background: rgba(11, 17, 32, 0.95);
+  border-top: 1px solid rgba(34, 211, 238, 0.2);
+}
+
+.spec-item { border-right-color: rgba(34, 211, 238, 0.18); }
+.spec-item dt { color: var(--cyan-ice); }
+.spec-item dd { color: #F8FAFC; }
+
+.drafting-board__footer {
+  background: #04070D;
+  color: #94A3B8;
+  border-top: 1px solid rgba(34, 211, 238, 0.18);
+}
+
+/* Tarjetas interactivas con efecto spotlight del cursor */
+.pillar-card,
+.module-card,
+.plan-card,
+.standard-box,
+.sector-mini,
+.app-panel,
+.tool-card,
+.pdf-doc-card,
+.metric-box,
+.metrics-section,
+.scale-calc {
+  position: relative;
+  background: linear-gradient(160deg, rgba(15, 23, 42, 0.92) 0%, rgba(8, 14, 26, 0.96) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  box-shadow: var(--shadow-card);
+  color: var(--ink-slate);
+  overflow: hidden;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 240ms ease, box-shadow 240ms ease;
+}
+
+.pillar-card::before,
+.module-card::before,
+.plan-card::before,
+.tool-card::before,
+.pdf-doc-card::before,
+.sector-mini::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(34, 211, 238, 0.16), transparent 60%);
+  transition: opacity 250ms ease;
+  z-index: 0;
+}
+
+.pillar-card:hover::before,
+.module-card:hover::before,
+.plan-card:hover::before,
+.tool-card:hover::before,
+.pdf-doc-card:hover::before,
+.sector-mini:hover::before {
+  opacity: 1;
+}
+
+.pillar-card:hover,
+.module-card:hover,
+.plan-card:hover,
+.tool-card:hover,
+.pdf-doc-card:hover,
+.sector-mini:hover {
+  border-color: var(--cyan-luminous);
+  box-shadow: var(--shadow-hover);
+}
+
+.pillar-card > *,
+.module-card > *,
+.plan-card > *,
+.tool-card > *,
+.pdf-doc-card > *,
+.sector-mini > * {
+  position: relative;
+  z-index: 1;
+}
+
+.pillar-card__cota,
+.pillar-card__code {
+  color: var(--cyan-luminous);
+}
+
+.pillar-card__icon {
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  color: var(--cyan-ice);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.18);
+}
+
+.pillar-card__title,
+.module-card__title,
+.plan-card__title,
+.standard-box h3,
+.sector-mini h4,
+.tool-card__title,
+.pdf-doc-card__title {
+  color: #F8FAFC;
+}
+
+.pillar-card p,
+.module-card p,
+.plan-card__excerpt,
+.sector-mini p,
+.tool-card__desc,
+.pdf-doc-card__desc {
+  color: #CBD5E1;
+}
+
+.module-card__link { color: var(--cyan-luminous); }
+.module-card__num {
+  background: rgba(4, 7, 13, 0.88);
+  color: var(--cyan-ice);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+}
+
+/* Métricas */
+.metrics-section__header {
+  background: rgba(10, 25, 47, 0.9);
+  color: var(--cyan-ice);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.22);
+}
+
+.metric-box {
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgba(34, 211, 238, 0.16);
+  box-shadow: none;
+}
+
+.metric-box__val {
+  color: var(--cyan-luminous);
+  text-shadow: 0 0 14px rgba(34, 211, 238, 0.35);
+}
+
+.metric-box__label { color: #94A3B8; }
+
+/* Page Banner */
+.page-banner {
+  background: linear-gradient(180deg, rgba(10, 25, 47, 0.72) 0%, rgba(4, 7, 13, 0.95) 100%);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.22);
+}
+
+.breadcrumb { color: #94A3B8; }
+.breadcrumb__current { color: var(--cyan-luminous); }
+
+.banner-chip {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(34, 211, 238, 0.32);
+  color: var(--cyan-ice);
+}
+
+.banner-media {
+  background: #060C18;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  box-shadow: 0 0 32px rgba(37, 99, 235, 0.22);
+}
+
+.banner-media__caption {
+  background: rgba(4, 7, 13, 0.9);
+  color: var(--cyan-ice);
+  border-top: 1px solid rgba(34, 211, 238, 0.22);
+}
+
+/* Secciones alternas */
+.section--blueprint {
+  background: linear-gradient(180deg, rgba(10, 25, 47, 0.52) 0%, rgba(4, 7, 13, 0.85) 100%);
+  border-top: 1px solid rgba(34, 211, 238, 0.18);
+  border-bottom: 1px solid rgba(34, 211, 238, 0.18);
+}
+
+.section--tinted {
+  background: rgba(8, 14, 26, 0.88);
+  border-top: 1px solid rgba(59, 130, 246, 0.16);
+}
+
+/* Galería & Filtros */
+.filter-btn {
+  background: rgba(15, 23, 42, 0.85);
+  color: #CBD5E1;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+
+.filter-btn:hover,
+.filter-btn.is-active {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.35), rgba(6, 182, 212, 0.3));
+  color: #FFFFFF;
+  border-color: var(--cyan-luminous);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.24);
+}
+
+.filter-count {
+  background: rgba(4, 7, 13, 0.75);
+  color: var(--cyan-ice);
+}
+
+.gallery-status { color: var(--cyan-ice); }
+
+.plan-card__preview {
+  background: #060C18;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.2);
+}
+
+.plan-card__preview svg text { fill: #E2E8F0; }
+.plan-card__preview svg path[stroke="#0F172A"],
+.plan-card__preview svg rect[stroke="#0F172A"],
+.plan-card__preview svg circle[stroke="#0F172A"],
+.plan-card__preview svg line[stroke="#0F172A"] {
+  stroke: #38BDF8;
+}
+
+.plan-card__cat { color: var(--cyan-luminous); }
+.plan-card__meta { color: #94A3B8; border-top-color: rgba(34, 211, 238, 0.16); }
+
+/* Pestañas de Aplicaciones */
+.app-tab {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  color: #CBD5E1;
+}
+
+.app-tab strong { color: #F8FAFC; }
+.app-tab small { color: #94A3B8; }
+.app-tab__code {
+  background: rgba(34, 211, 238, 0.12);
+  color: var(--cyan-luminous);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+}
+
+.app-tab:hover,
+.app-tab.is-active {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(6, 182, 212, 0.18));
+  border-color: var(--cyan-luminous);
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.2);
+}
+
+.app-panel__visual {
+  background: #060C18;
+  border-color: rgba(34, 211, 238, 0.25);
+}
+.app-panel__visual svg path[stroke="#0F172A"],
+.app-panel__visual svg rect[stroke="#0F172A"],
+.app-panel__visual svg circle[stroke="#0F172A"] {
+  stroke: #38BDF8;
+}
+.app-panel__visual svg text { fill: #E2E8F0; }
+.app-panel__tag {
+  background: rgba(4, 7, 13, 0.9);
+  border-color: rgba(34, 211, 238, 0.35);
+  color: var(--cyan-ice);
+}
+
+/* Modal Lightbox en modo oscuro */
+.modal__backdrop { background: rgba(2, 5, 12, 0.86); backdrop-filter: blur(8px); }
+.modal__dialog {
+  background: #0B1120;
+  border: 1px solid rgba(34, 211, 238, 0.5);
+  box-shadow: 0 0 50px rgba(6, 182, 212, 0.25);
+}
+.modal__header {
+  background: #080E1A;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.22);
+}
+.modal__title { color: #F8FAFC; }
+.modal__badge { color: var(--cyan-luminous); }
+.modal__close {
+  background: rgba(15, 23, 42, 0.9);
+  border-color: rgba(34, 211, 238, 0.35);
+  color: #F8FAFC;
+}
+.modal__canvas {
+  background: #050A14;
+  border-right-color: rgba(34, 211, 238, 0.22);
+}
+.modal__canvas svg text { fill: #E2E8F0; }
+.modal__canvas svg path[stroke="#0F172A"],
+.modal__canvas svg rect[stroke="#0F172A"],
+.modal__canvas svg circle[stroke="#0F172A"] {
+  stroke: #38BDF8;
+}
+.cajetin { border-color: rgba(34, 211, 238, 0.4); }
+.cajetin__header { background: #0A192F; color: var(--cyan-ice); }
+.cajetin__grid div { border-color: rgba(34, 211, 238, 0.18); }
+.cajetin__grid dt { color: #94A3B8; }
+.cajetin__grid dd { color: #F8FAFC; }
+.modal__description h4, .modal__notes h4 { color: #F8FAFC; }
+.modal__description p, .modal__notes ul { color: #CBD5E1; }
+
+/* ==========================================================================
+   NUEVA SECCIÓN: HERRAMIENTAS DE DIBUJO TÉCNICO & CALCULADORA DE ESCALAS
+   ========================================================================== */
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.tool-card {
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.tool-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.tool-card__tag {
+  font-size: 0.7rem;
+  color: var(--cyan-luminous);
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+}
+
+.tool-card__specs {
+  margin: auto 0 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(34, 211, 238, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tool-spec-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--cyan-ice);
+  background: rgba(10, 25, 47, 0.85);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  padding: 0.24rem 0.55rem;
+  border-radius: var(--radius-xs);
+}
+
+/* Calculadora de escalas y ángulos interactiva */
+.scale-calc {
+  border-radius: var(--radius-md);
+  padding: 1.85rem;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 1.75rem;
+  align-items: center;
+}
+
+.scale-calc__controls {
+  display: grid;
+  gap: 1rem;
+}
+
+.calc-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.calc-field label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--cyan-ice);
+  letter-spacing: 0.05em;
+}
+
+.calc-input,
+.calc-select {
+  width: 100%;
+  background: #04070D;
+  color: #F8FAFC;
+  border: 1px solid rgba(34, 211, 238, 0.38);
+  border-radius: var(--radius-xs);
+  padding: 0.65rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.calc-input:focus,
+.calc-select:focus {
+  border-color: var(--cyan-luminous);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.28);
+}
+
+.scale-calc__output {
+  background: #04070D;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: inset 0 0 24px rgba(37, 99, 235, 0.16);
+}
+
+.scale-calc__result {
+  font-family: var(--font-mono);
+  font-size: clamp(1.65rem, 3vw, 2.35rem);
+  font-weight: 700;
+  color: var(--cyan-luminous);
+  text-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
+  margin: 0.35rem 0;
+}
+
+.angle-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+/* ==========================================================================
+   BIBLIOTECA DE PLANOS PDF REALES DE INTERNET (galeria.html)
+   ========================================================================== */
+.pdf-library-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.pdf-doc-card {
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-doc-card__media {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.24);
+  background: #04070D;
+}
+
+.pdf-doc-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pdf-doc-card:hover .pdf-doc-card__media img {
+  transform: scale(1.06);
+}
+
+.pdf-doc-card__badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: rgba(4, 7, 13, 0.88);
+  color: var(--cyan-luminous);
+  border: 1px solid rgba(34, 211, 238, 0.55);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-xs);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.28);
+}
+
+.pdf-doc-card__body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+.pdf-doc-card__source {
+  font-size: 0.7rem;
+  color: var(--cyan-ice);
+  letter-spacing: 0.06em;
+}
+
+.pdf-doc-card__title {
+  font-size: 1.06rem;
+  margin: 0;
+}
+
+.pdf-doc-card__desc {
+  font-size: 0.88rem;
+  margin: 0;
+  line-height: 1.55;
+}
+
+.pdf-doc-card__footer {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(34, 211, 238, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pdf-doc-card__meta {
+  font-size: 0.72rem;
+  color: #94A3B8;
+}
+
+@media (max-width: 1024px) {
+  .tools-grid,
+  .pdf-library-grid,
+  .scale-calc {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .tools-grid,
+  .pdf-library-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   MINI SECCIÓN DE AUTOR (ERICK GUACHILEMA)
+   ========================================================================== */
+.author-mini-section {
+  padding: 2.2rem 0;
+  background: linear-gradient(180deg, rgba(8, 14, 26, 0.92) 0%, rgba(4, 7, 13, 0.98) 100%);
+  border-top: 1px solid rgba(34, 211, 238, 0.22);
+}
+
+.author-mini-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 1.25rem 1.75rem;
+  background: linear-gradient(155deg, rgba(15, 23, 42, 0.95) 0%, rgba(10, 25, 47, 0.9) 100%);
+  border: 1px solid rgba(34, 211, 238, 0.38);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(34, 211, 238, 0.14);
+}
+
+.author-mini-card__img {
+  width: 86px;
+  height: 86px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--cyan-luminous);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.35);
+  background: #04070D;
+}
+
+.author-mini-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.author-mini-card__tag {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--cyan-ice);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.25rem;
+}
+
+.author-mini-card__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  color: #F8FAFC;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 560px) {
+  .author-mini-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.25rem;
+  }
+}

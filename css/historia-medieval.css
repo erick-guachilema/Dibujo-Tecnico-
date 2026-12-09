@@ -1,0 +1,454 @@
+/* ==========================================================================
+   TRAZO.DT — IDENTIDAD MEDIEVAL PARA LA SECCIÓN DE HISTORIA
+   Estética: Pergamino envejecido, manuscritos iluminados, tinta sepia,
+   pan de oro (#D4AF37), lacre carmesí (#8B1E1E) y tipografía clásica.
+   ========================================================================== */
+
+:root {
+  --parchment-light: #F7EED7;
+  --parchment-base: #EFE0BE;
+  --parchment-aged: #DFC89A;
+  --parchment-edge: #C2A46D;
+
+  --ink-sepia-dark: #2A1B10;
+  --ink-sepia: #432C1B;
+  --ink-sepia-muted: #6A4B32;
+
+  --gold-leaf: #C59B27;
+  --gold-bright: #D4AF37;
+  --gold-pale: #F6E39C;
+  --wax-crimson: #7F1D1D;
+  --wax-bright: #991B1B;
+
+  --font-medieval-display: 'Cinzel', Georgia, serif;
+  --font-medieval-body: 'Cormorant Garamond', Georgia, serif;
+}
+
+body.theme-medieval {
+  background-color: var(--parchment-base);
+  color: var(--ink-sepia-dark);
+  font-family: var(--font-medieval-body);
+  font-size: 1.12rem;
+  line-height: 1.72;
+  background-image:
+    radial-gradient(ellipse at center, transparent 48%, rgba(110, 74, 34, 0.24) 100%),
+    repeating-linear-gradient(0deg, rgba(139, 94, 43, 0.03) 0px, rgba(139, 94, 43, 0.03) 2px, transparent 2px, transparent 6px),
+    linear-gradient(135deg, #F6ECD4 0%, #EAD7AE 50%, #E0C794 100%);
+  background-attachment: fixed;
+}
+
+body.theme-medieval h1,
+body.theme-medieval h2,
+body.theme-medieval h3,
+body.theme-medieval h4 {
+  font-family: var(--font-medieval-display);
+  color: var(--ink-sepia-dark);
+  letter-spacing: 0.02em;
+}
+
+/* Navegación adaptada al códice medieval sin perder simplicidad */
+body.theme-medieval .navbar {
+  background: rgba(42, 27, 16, 0.94);
+  border-bottom: 2px solid var(--gold-bright);
+  box-shadow: 0 6px 24px rgba(42, 27, 16, 0.35);
+}
+
+body.theme-medieval .brand__name {
+  font-family: var(--font-medieval-display);
+  color: var(--parchment-light);
+}
+
+body.theme-medieval .brand__dot { color: var(--gold-bright); }
+body.theme-medieval .brand__meta { color: var(--gold-pale); }
+
+body.theme-medieval .nav-link {
+  color: #E8D5AD;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+}
+
+body.theme-medieval .nav-link:hover {
+  color: var(--gold-pale);
+  background: rgba(212, 175, 55, 0.14);
+}
+
+body.theme-medieval .nav-link.is-active {
+  color: #2A1B10;
+  background: linear-gradient(135deg, #E5C158, #C59B27);
+  border-color: var(--gold-pale);
+  font-weight: 700;
+}
+
+body.theme-medieval .coord-panel {
+  background: rgba(28, 17, 9, 0.88);
+  border: 1px solid var(--gold-leaf);
+  color: var(--gold-pale);
+}
+
+body.theme-medieval .coord-panel__dot {
+  background: var(--gold-bright);
+}
+
+body.theme-medieval .hamburger {
+  border-color: var(--gold-leaf);
+  background: rgba(42, 27, 16, 0.9);
+}
+body.theme-medieval .hamburger__line { background: var(--gold-pale); }
+body.theme-medieval .mobile-menu {
+  background: #2A1B10;
+  border-top: 1px solid var(--gold-bright);
+}
+body.theme-medieval .mobile-link { color: var(--parchment-light); border-bottom-color: rgba(212, 175, 55, 0.2); }
+body.theme-medieval .mobile-link.is-active { color: var(--gold-bright); }
+
+/* Banner de Pergamino Iluminado */
+body.theme-medieval .page-banner {
+  background: linear-gradient(180deg, rgba(226, 200, 146, 0.65) 0%, rgba(239, 224, 190, 0.2) 100%);
+  border-bottom: 2px double var(--gold-leaf);
+}
+
+body.theme-medieval .breadcrumb { color: var(--ink-sepia-muted); }
+body.theme-medieval .breadcrumb__current { color: var(--wax-crimson); font-weight: 700; }
+
+body.theme-medieval .page-banner__title {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  color: var(--ink-sepia-dark);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+body.theme-medieval .page-banner__desc {
+  font-size: 1.2rem;
+  color: var(--ink-sepia);
+}
+
+body.theme-medieval .banner-chip {
+  background: rgba(247, 238, 215, 0.85);
+  border: 1px solid var(--gold-leaf);
+  color: var(--ink-sepia-dark);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.3);
+}
+
+/* Sello de lacre medieval */
+.medieval-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.38rem 0.9rem;
+  background: radial-gradient(circle at 30% 30%, #B91C1C, #7F1D1D);
+  color: var(--gold-pale);
+  border: 1.5px solid var(--gold-bright);
+  border-radius: 999px;
+  font-family: var(--font-medieval-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  box-shadow: 0 4px 12px rgba(127, 29, 29, 0.35);
+  margin-bottom: 0.85rem;
+}
+
+/* Marco de ilustración antigua */
+body.theme-medieval .banner-media {
+  background: var(--parchment-light);
+  border: 3px solid var(--gold-leaf);
+  outline: 1px solid var(--ink-sepia-muted);
+  outline-offset: -7px;
+  padding: 0.55rem;
+  box-shadow: 0 18px 36px rgba(42, 27, 16, 0.28);
+}
+
+body.theme-medieval .banner-media img {
+  filter: sepia(0.14) contrast(1.04);
+}
+
+body.theme-medieval .banner-media__caption {
+  background: var(--ink-sepia-dark);
+  color: var(--gold-pale);
+  border-top: 1px solid var(--gold-bright);
+}
+
+/* Encabezados de sección en estilo códice */
+body.theme-medieval .section-header__tag {
+  color: var(--wax-crimson);
+  font-weight: 700;
+}
+
+body.theme-medieval .section-header__desc {
+  color: var(--ink-sepia);
+  font-size: 1.15rem;
+}
+
+/* Línea de tiempo en pergamino */
+body.theme-medieval .timeline-step {
+  background: linear-gradient(160deg, #F8F0DC 0%, #E9D6AC 100%);
+  border: 1.5px solid var(--parchment-edge);
+  color: var(--ink-sepia-dark);
+  box-shadow: 0 6px 16px rgba(42, 27, 16, 0.12);
+}
+
+body.theme-medieval .timeline-step__year { color: var(--wax-crimson); }
+body.theme-medieval .timeline-step__label { font-family: var(--font-medieval-display); font-size: 0.96rem; }
+
+body.theme-medieval .timeline-step:hover,
+body.theme-medieval .timeline-step.is-active {
+  background: linear-gradient(145deg, #3A2516 0%, #24150B 100%);
+  border-color: var(--gold-bright);
+  color: var(--parchment-light);
+  box-shadow: 0 12px 26px rgba(42, 27, 16, 0.34);
+}
+
+body.theme-medieval .timeline-step.is-active .timeline-step__year {
+  color: var(--gold-pale);
+}
+
+/* Pergamino principal (Spotlight) */
+body.theme-medieval .timeline-spotlight {
+  background: linear-gradient(165deg, #FBF4E3 0%, #EFE0BC 55%, #E6CF9E 100%);
+  border: 2px solid var(--gold-leaf);
+  outline: 1px solid rgba(106, 75, 50, 0.38);
+  outline-offset: -9px;
+  box-shadow: 0 22px 46px rgba(42, 27, 16, 0.24), inset 0 0 42px rgba(184, 134, 11, 0.12);
+  padding: 2.2rem;
+}
+
+body.theme-medieval .spotlight__badge {
+  background: rgba(127, 29, 29, 0.1);
+  color: var(--wax-crimson);
+  border: 1px solid rgba(127, 29, 29, 0.35);
+}
+
+body.theme-medieval .spotlight__desc {
+  color: var(--ink-sepia);
+  font-size: 1.18rem;
+}
+
+/* Letra capital iluminada en el texto del manuscrito */
+body.theme-medieval .spotlight__desc::first-letter {
+  float: left;
+  font-family: var(--font-medieval-display);
+  font-size: 3.1rem;
+  line-height: 0.85;
+  padding: 0.35rem 0.65rem 0.25rem;
+  margin: 0.15rem 0.65rem 0.1rem 0;
+  background: linear-gradient(135deg, #7F1D1D, #4A1212);
+  color: var(--gold-pale);
+  border: 2px solid var(--gold-bright);
+  border-radius: 4px;
+  box-shadow: 2px 3px 8px rgba(42, 27, 16, 0.3);
+}
+
+body.theme-medieval .spotlight__facts div {
+  background: rgba(247, 238, 215, 0.72);
+  border: 1px solid var(--parchment-edge);
+}
+
+body.theme-medieval .spotlight__facts dt { color: var(--wax-crimson); }
+body.theme-medieval .spotlight__facts dd { color: var(--ink-sepia-dark); font-family: var(--font-medieval-display); }
+
+body.theme-medieval .spotlight__diagram {
+  background: #F9F1DC;
+  border: 1.5px solid var(--gold-leaf);
+  box-shadow: inset 0 0 24px rgba(139, 94, 43, 0.14);
+}
+
+body.theme-medieval .spotlight__diagram svg path,
+body.theme-medieval .spotlight__diagram svg rect,
+body.theme-medieval .spotlight__diagram svg polygon,
+body.theme-medieval .spotlight__diagram svg circle,
+body.theme-medieval .spotlight__diagram svg line {
+  stroke: #432C1B;
+}
+
+body.theme-medieval .spotlight__diagram svg text {
+  fill: #2A1B10;
+}
+
+body.theme-medieval .spotlight__caption {
+  color: var(--ink-sepia-muted);
+  font-style: italic;
+}
+
+/* Tarjetas de eras y manuscritos */
+body.theme-medieval .section--tinted {
+  background: linear-gradient(180deg, rgba(218, 193, 142, 0.42) 0%, rgba(239, 224, 190, 0.35) 100%);
+  border-top: 2px double var(--gold-leaf);
+  border-bottom: 2px double var(--gold-leaf);
+}
+
+body.theme-medieval .era-card {
+  background: linear-gradient(165deg, #FAF2DF 0%, #ECD8AE 100%);
+  border: 1.5px solid var(--gold-leaf);
+  box-shadow: 0 12px 28px rgba(42, 27, 16, 0.14);
+}
+
+body.theme-medieval .era-card__year { color: var(--wax-crimson); }
+body.theme-medieval .era-card p { color: var(--ink-sepia); font-size: 1.06rem; }
+body.theme-medieval .era-card__list { color: var(--ink-sepia); }
+
+/* Galería de manuscritos antiguos */
+.codex-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.65rem;
+  margin-top: 2rem;
+}
+
+.codex-card {
+  background: linear-gradient(165deg, #FBF4E3 0%, #EAD5A8 100%);
+  border: 2px solid var(--gold-leaf);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 16px 36px rgba(42, 27, 16, 0.2);
+}
+
+.codex-card__img {
+  position: relative;
+  height: 240px;
+  border-bottom: 2px solid var(--gold-leaf);
+  overflow: hidden;
+}
+
+.codex-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.12) contrast(1.04);
+  transition: transform 420ms ease;
+}
+
+.codex-card:hover .codex-card__img img {
+  transform: scale(1.04);
+}
+
+.codex-card__body {
+  padding: 1.45rem;
+}
+
+.codex-card__folio {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--wax-crimson);
+  border-bottom: 1px solid var(--gold-leaf);
+  padding-bottom: 0.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.codex-card__body h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.45rem;
+}
+
+.codex-card__body p {
+  margin: 0;
+  color: var(--ink-sepia);
+  font-size: 1.05rem;
+}
+
+/* Botones en estilo manuscrito */
+body.theme-medieval .btn--primary {
+  background: linear-gradient(135deg, #7F1D1D 0%, #581212 100%);
+  color: var(--gold-pale);
+  border: 1.5px solid var(--gold-bright);
+  font-family: var(--font-sans);
+  box-shadow: 0 8px 20px rgba(127, 29, 29, 0.28);
+}
+
+body.theme-medieval .btn--primary:hover {
+  background: linear-gradient(135deg, #991B1B 0%, #6D1717 100%);
+  transform: translateY(-2px);
+}
+
+body.theme-medieval .btn--secondary {
+  background: var(--parchment-light);
+  color: var(--ink-sepia-dark);
+  border: 1.5px solid var(--gold-leaf);
+  font-family: var(--font-sans);
+}
+
+body.theme-medieval .btn--secondary:hover {
+  background: #2A1B10;
+  color: var(--gold-pale);
+  border-color: var(--gold-bright);
+}
+
+/* Footer medieval */
+body.theme-medieval .footer {
+  background: #22150C;
+  border-top: 3px solid var(--gold-bright);
+  color: #EFE0BE;
+}
+
+body.theme-medieval .footer__quote-bar {
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-left: 4px solid var(--gold-bright);
+}
+
+body.theme-medieval .footer__quote-tag { color: var(--gold-pale); }
+body.theme-medieval .footer__quote { font-family: var(--font-medieval-body); font-size: 1.28rem; }
+body.theme-medieval .tb-label { color: var(--gold-pale); }
+body.theme-medieval .footer__links a:hover { color: var(--gold-bright); }
+
+@media (max-width: 900px) {
+  .codex-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mini sección de autor en estilo medieval */
+body.theme-medieval .author-mini-section {
+  padding: 2.2rem 0;
+  background: rgba(218, 193, 142, 0.36);
+  border-top: 2px double var(--gold-leaf);
+}
+
+body.theme-medieval .author-mini-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 1.25rem 1.75rem;
+  background: linear-gradient(165deg, #FBF4E3 0%, #EAD5A8 100%);
+  border: 2px solid var(--gold-leaf);
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(42, 27, 16, 0.2);
+}
+
+body.theme-medieval .author-mini-card__img {
+  width: 86px;
+  height: 86px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid var(--gold-bright);
+  box-shadow: 0 4px 14px rgba(42, 27, 16, 0.28);
+}
+
+body.theme-medieval .author-mini-card__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+body.theme-medieval .author-mini-card__tag {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--wax-crimson);
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+}
+
+body.theme-medieval .author-mini-card__name {
+  margin: 0;
+  font-family: var(--font-medieval-display);
+  font-size: 1.25rem;
+  color: var(--ink-sepia-dark);
+}
+
+@media (max-width: 560px) {
+  body.theme-medieval .author-mini-card {
+    flex-direction: column;
+    text-align: center;
+  }
+}
